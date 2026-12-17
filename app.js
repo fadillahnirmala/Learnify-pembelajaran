@@ -204,6 +204,7 @@ async function loadDashboard(){
       const snap=await db.collection("quiz_results").where("student_id","==",currentUser.uid).get();
       results=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>toDate(b.created_at)-toDate(a.created_at)).slice(0,20);
     }catch(error){toast(error.message)}
+        const count=results.length;
     box.innerHTML=`<div class="dashboard-grid"><div class="metric"><span>Total kuis</span><b>${count}</b></div><div class="metric"><span>Nilai rata-rata</span><b>${avg}</b></div><div class="metric"><span>Skor terbaik</span><b>${best}</b></div></div><div class="panel"><h3>Riwayat kuis</h3>${count?`<div class="table-wrap"><table class="result-table"><thead><tr><th>Mata pelajaran</th><th>Kelas</th><th>Nilai</th><th>Tanggal</th></tr></thead><tbody>${results.map(r=>`<tr><td>${escapeHtml(r.subject)}</td><td>${r.grade}</td><td><b>${r.score}</b></td><td>${toDate(r.created_at).toLocaleDateString("id-ID")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state"></div>'}</div><div class="teacher-tools"><button class="btn btn-primary" onclick="showPage('materials')">Pelajari Materi</button><button class="btn btn-light" onclick="showPage('quiz')">Kerjakan Kuis</button></div>`;
   }
 }
