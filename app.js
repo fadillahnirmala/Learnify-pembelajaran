@@ -186,7 +186,7 @@ async function nextQuestion(){
   try{
     await db.collection("quiz_results").add({student_id:currentUser.uid,grade,subject,score,total_questions:total,correct_answers:correct,created_at:ts()});
   }catch(error){toast("Nilai gagal disimpan: "+error.message);return}
-  document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card" style="text-align:center"><div style="font-size:42px">🏆</div><div class="eyebrow">KERJA BAGUS, LATIHAN SELESAI!</div><div class="result-score">${score}</div><h2>Nilai kamu</h2><p style="color:#7a8496">${correct} dari ${total} jawaban benar.</p><button class="btn btn-primary" onclick="showQuizReview()">Cek Pembahasan</button> <button class="btn btn-light" onclick="startQuiz()">Coba Lagi</button></div>`;
+  document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card" style="text-align:center"><div style="font-size:42px">🏆</div><div class="eyebrow">KERJA BAGUS, LATIHAN SELESAI!</div><div class="result-score">${score}</div><h2>Nilai akhirmu</h2><p style="color:#7a8496">${correct} dari ${total} jawaban benar.</p><button class="btn btn-primary" onclick="showQuizReview()">Cek Pembahasan</button> <button class="btn btn-light" onclick="startQuiz()">Coba Lagi</button></div>`;
   window.lastQuizReview=review;
 }
 function showQuizReview(){
