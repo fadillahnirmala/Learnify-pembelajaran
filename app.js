@@ -19,6 +19,7 @@ let auth = null, db = null, currentUser = null, currentProfile = null, authMode 
 const QUIZ_LENGTH = 5;
 let activeQuiz = [], quizIndex = 0, quizAnswers = [];
 
+// Cek apakah Firebase sudah terhubung
 function firebaseReady(){return !!db}
 function initFirebase(){
   if(!window.firebase || FIREBASE_CONFIG.apiKey.startsWith("ISI_")) return;
