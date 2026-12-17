@@ -194,7 +194,7 @@ async function loadDashboard(){
   if(!requireLogin()){box.innerHTML="";return}
   const isTeacher=currentProfile?.role==="teacher";
   title.textContent=isTeacher?"Dashboard Guru":`Halo, ${currentProfile?.full_name||"Siswa"}!`;
-  sub.textContent=isTeacher?"Atur materi, soal, dan lihat hasil siswa.":"Semangat belajar, raih nilai terbaikmu!";
+  sub.textContent=isTeacher?"Atur materi, soal, dan lihat hasil siswa.":"Terus tingkatkan progres belajarmu hari ini.";
   if(isTeacher){
     box.innerHTML=`<div class="teacher-tools"><button class="btn btn-primary" onclick="openAddMaterial()">＋ Tambah Materi</button><button class="btn btn-light" onclick="openAddQuestion()">＋ Tambah Soal</button><button class="btn btn-light" onclick="seedSampleData()">Isi data contoh</button></div><div class="panel"><h3>Materi yang tersedia</h3><div id="teacherMaterials">Memuat...</div></div><div class="panel" style="margin-top:18px"><h3>Hasil kuis siswa</h3><div id="teacherResults">Memuat...</div></div>`;
     loadTeacherData();
