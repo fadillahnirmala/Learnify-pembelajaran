@@ -35,6 +35,7 @@ function toDate(v){return v&&v.toDate?v.toDate():new Date()}
 function authMessage(err){
   const map={
     "auth/invalid-email":"Format email belum benar.",
+    "auth/user-disabled":"Akun ini dinonaktifkan.",
     "auth/missing-password":"Password masih kosong.",
     "auth/weak-password":"Password harus minimal 6 karakter.",
     "auth/email-already-in-use":"Email sudah dipakai. Silakan login.",
