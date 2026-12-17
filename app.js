@@ -113,7 +113,7 @@ function requireLogin(){if(!currentUser){openAuth("login");toast(Login dulu ya u
 
 async function loadCourses(){
   const grade=Number(document.getElementById("gradeFilter").value);
-  document.getElementById("courseGrid").innerHTML=SUBJECTS.map(([name,icon])=>`<button class="course-card" onclick="openSubject('${encodeURIComponent(name)}',${grade})"><span class="course-icon">${icon}</span><b>${name}</b><small>Kelas ${grade} SMP · Lihat materi dan latihan →</small></button>`).join("");
+  document.getElementById("courseGrid").innerHTML=SUBJECTS.map(([name,icon])=>`<button class="course-card" onclick="openSubject('${encodeURIComponent(name)}',${grade})"><span class="course-icon">${icon}</span><b>${name}</b><small>Kelas ${grade} SMP · Buka materi dan latihan →</small></button>`).join("");
 }
 async function openSubject(encoded,grade){
   const subject=decodeURIComponent(encoded);document.getElementById("materialGrade").value=grade;document.getElementById("materialSubject").value=subject;showPage("materials");
@@ -138,7 +138,7 @@ async function loadMaterials(){
   if(!data.length)data=builtinMaterials(grade,subject);
   data.sort((a,b)=>a.subject.localeCompare(b.subject)||String(a.chapter).localeCompare(String(b.chapter)));
   if(!data.length){list.innerHTML='<div class="empty-state">Belum ada materi untuk pilihan ini. Guru dapat menambahkan materi melalui dashboard guru.</div>';return}
-  list.innerHTML=data.map(m=>`<article class="material-card"><div class="material-icon">📘</div><div><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.subject)} · Kelas ${m.grade} · ${escapeHtml(m.chapter||"Materi")}</p><p>${escapeHtml(m.summary||"Pelajari materi berikut.")}</p><button class="text-link" onclick="readMaterial('${m.id}')">Baca materi →</button></div></article>`).join("");
+  list.innerHTML=data.map(m=>`<article class="material-card"><div class="material-icon">📘</div><div><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.subject)} · Kelas ${m.grade} · ${escapeHtml(m.chapter||"Materi")}</p><p>${escapeHtml(m.summary||"Pelajari materi berikut.")}</p><button class="text-link" onclick="readMaterial('${m.id}')">Mulai membaca →</button></div></article>`).join("");
 }
 async function readMaterial(id){
   let data;
@@ -156,7 +156,7 @@ function closeContent(){document.getElementById("contentModal").classList.remove
 async function startQuiz(){
   if(!requireLogin())return;
   const grade=Number(document.getElementById("quizGrade").value),subject=document.getElementById("quizSubject").value;
-  const area=document.getElementById("quizArea");area.innerHTML='<div class="empty-state">Memuat soal...</div>';
+  const area=document.getElementById("quizArea");area.innerHTML='<div class="empty-state">Sedang menyiapkan soal...</div>';
   let data;
   try{
     const snap=await db.collection("questions").where("grade","==",grade).where("subject","==",subject).where("is_active","==",true).get();
@@ -203,7 +203,7 @@ async function loadDashboard(){
       const snap=await db.collection("quiz_results").where("student_id","==",currentUser.uid).get();
       results=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>toDate(b.created_at)-toDate(a.created_at)).slice(0,20);
     }catch(error){toast(error.message)}
-    box.innerHTML=`<div class="dashboard-grid"><div class="metric"><span>Kuis dikerjakan</span><b>${count}</b></div><div class="metric"><span>Rata-rata nilai</span><b>${avg}</b></div><div class="metric"><span>Nilai tertinggi</span><b>${best}</b></div></div><div class="panel"><h3>Riwayat kuis</h3>${count?`<div class="table-wrap"><table class="result-table"><thead><tr><th>Mata pelajaran</th><th>Kelas</th><th>Nilai</th><th>Tanggal</th></tr></thead><tbody>${results.map(r=>`<tr><td>${escapeHtml(r.subject)}</td><td>${r.grade}</td><td><b>${r.score}</b></td><td>${toDate(r.created_at).toLocaleDateString("id-ID")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state"></div>'}</div><div class="teacher-tools"><button class="btn btn-primary" onclick="showPage('materials')">Pelajari Materi</button><button class="btn btn-light" onclick="showPage('quiz')">Kerjakan Kuis</button></div>`;
+    box.innerHTML=`<div class="dashboard-grid"><div class="metric"><span>Total kuis</span><b>${count}</b></div><div class="metric"><span>Nilai rata-rata</span><b>${avg}</b></div><div class="metric"><span>Skor terbaik</span><b>${best}</b></div></div><div class="panel"><h3>Riwayat kuis</h3>${count?`<div class="table-wrap"><table class="result-table"><thead><tr><th>Mata pelajaran</th><th>Kelas</th><th>Nilai</th><th>Tanggal</th></tr></thead><tbody>${results.map(r=>`<tr><td>${escapeHtml(r.subject)}</td><td>${r.grade}</td><td><b>${r.score}</b></td><td>${toDate(r.created_at).toLocaleDateString("id-ID")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state"></div>'}</div><div class="teacher-tools"><button class="btn btn-primary" onclick="showPage('materials')">Pelajari Materi</button><button class="btn btn-light" onclick="showPage('quiz')">Kerjakan Kuis</button></div>`;
   }
 }
 async function loadTeacherData(){
