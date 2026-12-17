@@ -137,3 +137,7 @@ Pembagian tugas ini bertujuan agar proses pengembangan Learnify berjalan lebih t
 6. Authentication > Settings > Authorized domains > tambahkan domain hosting (misalnya `xxxx.netlify.app`).
 7. Daftar akun lewat website, lalu di Firestore buka koleksi `users`, pilih dokumen akun tersebut, ubah field `role` dari `student` menjadi `teacher`.
 8. Masuk sebagai guru, buka Dashboard, klik **Isi data contoh**.
+
+## Update Project
+
+Saya sedang belajar menggunakan Git dan GitHub untuk mengembangkan Learnify.
