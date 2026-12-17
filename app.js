@@ -222,7 +222,7 @@ async function loadTeacherData(){
   }catch(error){toast(error.message)}
   const m=document.getElementById("teacherMaterials"),r=document.getElementById("teacherResults");
   if(m)m.innerHTML=materials.length?`<div class="table-wrap"><table class="result-table"><tr><th>Materi</th><th>Mapel</th><th>Kelas</th><th></th></tr>${materials.map(x=>`<tr><td>${escapeHtml(x.title)}</td><td>${escapeHtml(x.subject)}</td><td>${x.grade}</td><td><button class="text-link" onclick="deleteMaterial('${x.id}')">Hapus</button></td></tr>`).join("")}</table></div>`:'<div class="empty-state">Belum ada materi. Klik "Isi data contoh" untuk mengisi materi dan soal awal.</div>';
-  if(r)r.innerHTML=results.length?`<div class="table-wrap"><table class="result-table"><tr><th>ID siswa</th><th>Mapel</th><th>Kelas</th><th>Nilai</th></tr>${results.map(x=>`<tr><td>${escapeHtml(String(x.student_id).slice(0,8))}…</td><td>${escapeHtml(x.subject)}</td><td>${x.grade}</td><td>${x.score}</td></tr>`).join("")}</table></div>`:'<div class="empty-state">Riwayat masih kosong. Coba kuis pertamamu!</div>';
+  if(r)r.innerHTML=results.length?`<div class="table-wrap"><table class="result-table"><tr><th>ID siswa</th><th>Mapel</th><th>Kelas</th><th>Nilai</th></tr>${results.map(x=>`<tr><td>${escapeHtml(String(x.student_id).slice(0,8))}…</td><td>${escapeHtml(x.subject)}</td><td>${x.grade}</td><td>${x.score}</td></tr>`).join("")}</table></div>`:'<div class="empty-state">Belum ada siswa yang mengerjakan kuis.</div>';
 }
 function teacherOnly(){if(!requireLogin())return false;if(currentProfile?.role!=="teacher"){toast("Fitur ini hanya bisa dipakai oleh akun guru.");return false}return true}
 async function openAddMaterial(){
