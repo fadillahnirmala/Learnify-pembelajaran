@@ -251,7 +251,7 @@ async function deleteMaterial(id){
   if(!teacherOnly())return;
   if(!window.confirm("Materi ini akan dihapus. Lanjutkan?"))return;
   try{await db.collection("materials").doc(id).delete()}catch(error){toast(error.message);return}
-  toast("Materi dihapus.");loadDashboard();
+  toast("Materi berhasil dihapus.");loadDashboard();
 }
 
 // Data contoh: 1 materi per mata pelajaran untuk tiap kelas (33 materi) dan bank soal 10 soal per mapel per kelas (330 soal).
