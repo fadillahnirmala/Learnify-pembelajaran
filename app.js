@@ -76,7 +76,7 @@ async function loadUser(user){
   try{
     const snap=await db.collection("users").doc(user.uid).get();
     currentProfile=snap.exists?{id:user.uid,...snap.data()}:{id:user.uid,full_name:user.displayName||"Siswa",grade:7,role:"student"};
-  }catch(error){console.error(error);toast("Profil gagal dimuat.");currentProfile={id:user.uid,full_name:"Siswa",grade:7,role:"student"}}
+  }catch(error){console.error(error);toast("Profil gagal dimuat. Coba muat ulang halaman.");currentProfile={id:user.uid,full_name:"Siswa",grade:7,role:"student"}}
   updateNav();
 }
 function openAuth(mode){authMode=mode;updateAuthModal();document.getElementById("authModal").classList.add("show")}
