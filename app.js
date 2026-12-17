@@ -139,7 +139,7 @@ async function loadMaterials(){
   if(!data.length)data=builtinMaterials(grade,subject);
   data.sort((a,b)=>a.subject.localeCompare(b.subject)||String(a.chapter).localeCompare(String(b.chapter)));
   if(!data.length){list.innerHTML='<div class="empty-state">Belum ada materi untuk pilihan ini. Guru dapat menambahkan materi melalui dashboard guru.</div>';return}
-  list.innerHTML=data.map(m=>`<article class="material-card"><div class="material-icon">📘</div><div><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.subject)} · Kelas ${m.grade} · ${escapeHtml(m.chapter||"Materi")}</p><p>${escapeHtml(m.summary|"Yuk pelajari materi ini.")}</p><button class="text-link" onclick="readMaterial('${m.id}')">Mulai membaca →</button></div></article>`).join("");
+  list.innerHTML=data.map(m=>`<article class="material-card"><div class="material-icon">📘</div><div><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.subject)} · Kelas ${m.grade} · ${escapeHtml(m.chapter||"Materi")}</p><p>${escapeHtml(m.summary||"Yuk pelajari materi ini.")}</p><button class="text-link" onclick="readMaterial('${m.id}')">Mulai membaca →</button></div></article>`).join("");
 }
 async function readMaterial(id){
   let data;
