@@ -715,5 +715,5 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("gradeFilter").addEventListener("change",loadCourses);
   document.getElementById("materialGrade").addEventListener("change",loadMaterials);
   document.getElementById("materialSubject").addEventListener("change",loadMaterials);
-  document.getElementById("authForm").addEventListener("submit",submitAuth);
+  document.getElementById("authForm").addEventListener("submit",handleAuth);
 });
