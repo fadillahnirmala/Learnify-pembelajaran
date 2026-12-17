@@ -175,7 +175,7 @@ function renderQuestion(){
 }
 function chooseAnswer(letter){quizAnswers[quizIndex]=letter;renderQuestion()}
 async function nextQuestion(){
-  if(!quizAnswers[quizIndex]){toast("Ayo pilih jawabanmu dulu!");return}
+  if(!quizAnswers[quizIndex]){toast("Pilih salah satu jawaban dulu ya!");return}
   if(quizIndex<activeQuiz.length-1){quizIndex++;renderQuestion();return}
   const grade=Number(document.getElementById("quizGrade").value),subject=document.getElementById("quizSubject").value;
   const review=activeQuiz.map((q,i)=>({question_text:q.question_text,userAnswer:quizAnswers[i],correct_option:q.correct_option,explanation:q.explanation}));
