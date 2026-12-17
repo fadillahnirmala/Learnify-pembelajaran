@@ -28,7 +28,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .menu-toggle{display:none;background:none;border:0;font-size:27px;color:var(--ink)}
 
 /* BUTTON */
-.btn{border:1px solid transparent;border-radius:17px;padding:14px 25px;font-weight:700;font-size:16px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn{border:1px solid transparent;border-radius:14px;padding:14px 25px;font-weight:700;font-size:16px;transition:transform .2s,background .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--purple);color:#fff;box-shadow:0 12px 24px rgba(101,69,237,.16)}
 .btn-primary:hover{background:var(--purple-dark)}
