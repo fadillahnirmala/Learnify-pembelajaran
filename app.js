@@ -108,7 +108,7 @@ async function submitAuth(event){
   }catch(error){signingUp=false;toast(authMessage(error));return}
   closeAuth();toast(authMode==="signup"?"Akun berhasil dibuat!":""Selamat datang di Learnify!".");showPage("dashboard");
 }
-async function logout(){if(auth)await auth.signOut();currentUser=null;currentProfile=null;updateNav();showPage("home");toast("Kamu sudah keluar.")}
+async function logout(){if(auth)await auth.signOut();currentUser=null;currentProfile=null;updateNav();showPage("home");toast("Sampai jumpa, jangan lupa belajar lagi!")}
 function requireLogin(){if(!currentUser){openAuth("login");toast("Masuk terlebih dahulu untuk menggunakan fitur ini.");return false}return true}
 
 async function loadCourses(){
@@ -173,7 +173,7 @@ function renderQuestion(){
 }
 function chooseAnswer(letter){quizAnswers[quizIndex]=letter;renderQuestion()}
 async function nextQuestion(){
-  if(!quizAnswers[quizIndex]){toast("Pilih salah satu jawaban terlebih dahulu.");return}
+  if(!quizAnswers[quizIndex]){toast("Ayo pilih jawabanmu dulu!");return}
   if(quizIndex<activeQuiz.length-1){quizIndex++;renderQuestion();return}
   const grade=Number(document.getElementById("quizGrade").value),subject=document.getElementById("quizSubject").value;
   const review=activeQuiz.map((q,i)=>({question_text:q.question_text,userAnswer:quizAnswers[i],correct_option:q.correct_option,explanation:q.explanation}));
