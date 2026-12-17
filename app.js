@@ -16,6 +16,7 @@ const SUBJECTS = [
   ["PJOK","⚽"],["Seni Budaya","🎨"],["Prakarya","🧵"]
 ];
 let auth = null, db = null, currentUser = null, currentProfile = null, authMode = "login", signingUp = false;
+const QUIZ_LENGTH = 5;
 let activeQuiz = [], quizIndex = 0, quizAnswers = [];
 
 function firebaseReady(){return !!db}
