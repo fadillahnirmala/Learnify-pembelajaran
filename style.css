@@ -76,7 +76,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .note-top{top:105px;right:0}.note-bottom{bottom:95px;left:-8px}
 
 /* BAGIAN BERANDA LAINNYA */
-.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:82px;box-shadow:0 10px 35px rgba(30,40,80,.04)}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;margin-bottom:82px;box-shadow:0 10px 35px rgba(30,40,80,.04)}
 .stats-strip div{text-align:center;border-right:1px solid var(--line)}.stats-strip div:last-child{border:0}.stats-strip b,.stats-strip span{display:block}.stats-strip b{color:var(--purple);font-size:30px}.stats-strip span{color:var(--muted);font-size:13px}
 .section-block{padding-bottom:78px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:18px}.section-heading h2,.page-heading h1{font-size:34px;letter-spacing:-1px}.section-heading p{color:var(--muted);font-size:15px;margin-top:5px}.section-heading>a{color:var(--purple);text-decoration:none;font-weight:800}
 .grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grade-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:25px;text-align:left;color:var(--ink);min-height:190px;transition:.2s}.grade-card:hover,.course-card:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:var(--shadow)}
