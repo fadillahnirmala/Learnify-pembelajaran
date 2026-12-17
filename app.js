@@ -234,7 +234,7 @@ async function saveMaterial(e){
   e.preventDefault();if(!teacherOnly())return;
   const row={grade:Number(document.getElementById("newMatGrade").value),subject:document.getElementById("newMatSubject").value,chapter:document.getElementById("newMatChapter").value,title:document.getElementById("newMatTitle").value,summary:document.getElementById("newMatSummary").value,content:document.getElementById("newMatContent").value,created_by:currentUser.uid,created_at:ts()};
   try{await db.collection("materials").add(row)}catch(error){toast(error.message);return}
-  closeContent();toast("Materi berhasil ditambahkan.");loadDashboard();
+  closeContent();toast("Materi baru berhasil disimpan.");loadDashboard();
 }
 async function openAddQuestion(){
   if(!teacherOnly())return;
