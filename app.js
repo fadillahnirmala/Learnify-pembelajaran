@@ -33,15 +33,15 @@ function ts(){return firebase.firestore.FieldValue.serverTimestamp()}
 function toDate(v){return v&&v.toDate?v.toDate():new Date()}
 function authMessage(err){
   const map={
-    "auth/invalid-email":"Format email tidak valid.",
-    "auth/missing-password":"Password belum diisi.",
-    "auth/weak-password":"Password minimal 6 karakter.",
-    "auth/email-already-in-use":"Email ini sudah terdaftar. Silakan masuk.",
+    "auth/invalid-email":"Format email belum benar.",
+    "auth/missing-password":"Password masih kosong.",
+    "auth/weak-password":"Password harus minimal 6 karakter.",
+    "auth/email-already-in-use":"Email sudah dipakai. Silakan login.",
     "auth/invalid-credential":"Email atau password salah.",
     "auth/user-not-found":"Email atau password salah.",
     "auth/wrong-password":"Email atau password salah.",
     "auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
-    "auth/network-request-failed":"Koneksi internet bermasalah.",
+    "auth/network-request-failed":"Koneksi internetmu bermasalah.",
     "auth/operation-not-allowed":"Login Email/Password belum diaktifkan di Firebase Authentication."
   };
   return map[err.code]||err.message;
@@ -72,7 +72,7 @@ async function loadUser(user){
   try{
     const snap=await db.collection("users").doc(user.uid).get();
     currentProfile=snap.exists?{id:user.uid,...snap.data()}:{id:user.uid,full_name:user.displayName||"Siswa",grade:7,role:"student"};
-  }catch(error){console.error(error);toast("Profil belum dapat dimuat.");currentProfile={id:user.uid,full_name:"Siswa",grade:7,role:"student"}}
+  }catch(error){console.error(error);toast("Profil gagal dimuat.");currentProfile={id:user.uid,full_name:"Siswa",grade:7,role:"student"}}
   updateNav();
 }
 function openAuth(mode){authMode=mode;updateAuthModal();document.getElementById("authModal").classList.add("show")}
@@ -80,13 +80,11 @@ function closeAuth(){document.getElementById("authModal").classList.remove("show
 function toggleAuthMode(){authMode=authMode==="login"?"signup":"login";updateAuthModal()}
 function updateAuthModal(){
   const signup=authMode==="signup";
-  document.getElementById("authTitle").textContent=signup?"Buat akun Learnify":"Masuk ke akunmu";
-  document.getElementById("authDescription").textContent=signup?"Buat akun gratis dan mulai belajar hari ini.:Yuk lanjutkan belajarmu.";
-  document.getElementById("signupFields").classList.toggle("hidden",!signup);
+  document.getElementById("authTitle").textContent=signup?"Daftar akun Learnify":"Login ke akunmu";
+  document.getElementById("authDescription").textContent=signup?"Buat akun gratis dan mulai belajar hari ini.":"Yuk lanjutkan belajarmu.";  document.getElementById("signupFields").classList.toggle("hidden",!signup);
   document.getElementById("authName").required=signup;
-  document.getElementById("authSwitchText").textContent=signup?"Sudah punya akun?":"Belum punya akun?";
-  document.getElementById("authSwitchButton").textContent=signup?"Masuk":"Daftar sekarang";
-  document.getElementById("authSubmit").textContent=signup?"Daftar":"Masuk";
+  document.getElementById("authSwitchText").textContent=signup?""Sudah punya akun Learnify?":"Belum punya akun Learnify?";
+  document.getElementById("authSwitchText").textContent=signup?"Sudah punya akun Learnify?":"Belum punya akun Learnify?";  document.getElementById("authSubmit").textContent=signup?"Daftar":"Masuk";
 }
 async function submitAuth(event){
   event.preventDefault();
@@ -106,7 +104,7 @@ async function submitAuth(event){
       await loadUser(cred.user);
     }
   }catch(error){signingUp=false;toast(authMessage(error));return}
-  closeAuth();toast(authMode==="signup"?"Akun berhasil dibuat!":"Selamat datang di Learnify!");showPage("dashboard");
+  closeAuth();toast(authMode==="signup"?"Yeay, akunmu berhasil dibuat!":"Selamat datang di Learnify!");showPage("dashboard");
 }
 async function logout(){if(auth)await auth.signOut();currentUser=null;currentProfile=null;updateNav();showPage("home");toast("Sampai jumpa, jangan lupa belajar lagi!")}
 function requireLogin(){if(!currentUser){openAuth("login");toast("Login dulu ya untuk memakai fitur ini.");return false}return true}
@@ -138,17 +136,17 @@ async function loadMaterials(){
   if(!data.length)data=builtinMaterials(grade,subject);
   data.sort((a,b)=>a.subject.localeCompare(b.subject)||String(a.chapter).localeCompare(String(b.chapter)));
   if(!data.length){list.innerHTML='<div class="empty-state">Belum ada materi untuk pilihan ini. Guru dapat menambahkan materi melalui dashboard guru.</div>';return}
-  list.innerHTML=data.map(m=>`<article class="material-card"><div class="material-icon">📘</div><div><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.subject)} · Kelas ${m.grade} · ${escapeHtml(m.chapter||"Materi")}</p><p>${escapeHtml(m.summary||"Pelajari materi berikut.")}</p><button class="text-link" onclick="readMaterial('${m.id}')">Mulai membaca →</button></div></article>`).join("");
+  list.innerHTML=data.map(m=>`<article class="material-card"><div class="material-icon">📘</div><div><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.subject)} · Kelas ${m.grade} · ${escapeHtml(m.chapter||"Materi")}</p><p>${escapeHtml(m.summary|"Yuk pelajari materi ini.")}</p><button class="text-link" onclick="readMaterial('${m.id}')">Mulai membaca →</button></div></article>`).join("");
 }
 async function readMaterial(id){
   let data;
   if(String(id).startsWith("seed-")){const [,i,g]=id.split("-");data=builtinMaterials(Number(g),"")[Number(i)]}
   else{
-    try{const snap=await db.collection("materials").doc(id).get();if(!snap.exists){toast("Materi tidak ditemukan.");return}data=snap.data()}
+    try{const snap=await db.collection("materials").doc(id).get();if(!snap.exists){toast("Materinya tidak ditemukan.");return}data=snap.data()}
     catch(error){toast(error.message);return}
   }
-  if(!data){toast("Materi tidak ditemukan.");return}
-  document.getElementById("contentModalBody").innerHTML=`<div class="eyebrow">${escapeHtml(data.subject)} · KELAS ${data.grade}</div><h2>${escapeHtml(data.title)}</h2><p style="color:#8a91a1;font-size:12px">${escapeHtml(data.chapter||"")}</p><div class="content-body">${escapeHtml(data.content||data.summary||"Materi belum memiliki isi.")}</div>`;
+  if(!data){toast("Materinya tidak ditemukan.");return}
+  document.getElementById("contentModalBody").innerHTML=`<div class="eyebrow">${escapeHtml(data.subject)} · KELAS ${data.grade}</div><h2>${escapeHtml(data.title)}</h2><p style="color:#8a91a1;font-size:12px">${escapeHtml(data.chapter||"")}</p><div class="content-body">${escapeHtml(data.content||data.summary||"Isi materi belum tersedia.")}</div>`;
   document.getElementById("contentModal").classList.add("show");
 }
 function closeContent(){document.getElementById("contentModal").classList.remove("show")}
@@ -169,7 +167,7 @@ async function startQuiz(){
 }
 function renderQuestion(){
   const q=activeQuiz[quizIndex],letters=["a","b","c","d"],progress=(quizIndex/activeQuiz.length)*100;
-  document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card"><div style="display:flex;justify-content:space-between;font-size:12px;color:#7a8496"><b>${escapeHtml(q.subject||"Latihan Soal")}</b><span>Soal ${quizIndex+1} dari ${activeQuiz.length}</span></div><div class="quiz-progress"><span style="width:${progress}%"></span></div><div class="quiz-question">${escapeHtml(q.question_text)}</div>${letters.map(l=>`<button class="answer-option ${quizAnswers[quizIndex]===l.toUpperCase()?"selected":""}" onclick="chooseAnswer('${l.toUpperCase()}')"><b style="color:#6547e8;margin-right:10px">${l.toUpperCase()}.</b>${escapeHtml(q["option_"+l])}</button>`).join("")}<div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn btn-primary" onclick="nextQuestion()">${quizIndex===activeQuiz.length-1?"Selesai & Lihat Nilai":"Soal Berikutnya →"}</button></div></div>`;
+  document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card"><div style="display:flex;justify-content:space-between;font-size:12px;color:#7a8496"><b>${escapeHtml(q.subject||"Latihan Kuis")}</b><span>Soal ${quizIndex+1} dari ${activeQuiz.length}</span></div><div class="quiz-progress"><span style="width:${progress}%"></span></div><div class="quiz-question">${escapeHtml(q.question_text)}</div>${letters.map(l=>`<button class="answer-option ${quizAnswers[quizIndex]===l.toUpperCase()?"selected":""}" onclick="chooseAnswer('${l.toUpperCase()}')"><b style="color:#6547e8;margin-right:10px">${l.toUpperCase()}.</b>${escapeHtml(q["option_"+l])}</button>`).join("")}<div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn btn-primary" onclick="nextQuestion()">${quizIndex===activeQuiz.length-1?"Selesai & Lihat Nilai":"Lanjut →"}</button></div></div>`;
 }
 function chooseAnswer(letter){quizAnswers[quizIndex]=letter;renderQuestion()}
 async function nextQuestion(){
@@ -186,14 +184,14 @@ async function nextQuestion(){
 }
 function showQuizReview(){
   const rows=window.lastQuizReview||[];
-  document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card"><h2>Ulasan jawabanmu</h2>${rows.map((q,i)=>`<div style="padding:15px 0;border-bottom:1px solid #eee"><b>${i+1}. ${escapeHtml(q.question_text)}</b><p style="font-size:12px">Jawaban kamu: ${escapeHtml(q.userAnswer||"-")} · Kunci: ${escapeHtml(q.correct_option)}</p><p style="font-size:12px;color:#718096">${escapeHtml(q.explanation||"Terus berlatih agar semakin paham.")}</p></div>`).join("")}<button class="btn btn-light" style="margin-top:15px" onclick="showPage('dashboard')">Lihat dashboard</button></div>`;
+  document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card"><h2>Ulasan jawabanmu</h2>${rows.map((q,i)=>`<div style="padding:15px 0;border-bottom:1px solid #eee"><b>${i+1}. ${escapeHtml(q.question_text)}</b><p style="font-size:12px">Jawaban kamu: ${escapeHtml(q.userAnswer||"-")} · Kunci: ${escapeHtml(q.correct_option)}</p><p style="font-size:12px;color:#718096">${escapeHtml(q.explanation||"Latihan terus biar makin paham.")}</p></div>`).join("")}<button class="btn btn-light" style="margin-top:15px" onclick="showPage('dashboard')">Lihat dashboard</button></div>`;
 }
 async function loadDashboard(){
   const title=document.getElementById("dashboardTitle"),sub=document.getElementById("dashboardSubtitle"),box=document.getElementById("dashboardContent");
   if(!requireLogin()){box.innerHTML="";return}
   const isTeacher=currentProfile?.role==="teacher";
   title.textContent=isTeacher?"Dashboard Guru":`Halo, ${currentProfile?.full_name||"Siswa"}!`;
-  sub.textContent=isTeacher?"Kelola materi, soal, dan pantau hasil belajar.":"Semangat belajar, raih nilai terbaikmu!";
+  sub.textContent=isTeacher?"Atur materi, soal, dan lihat hasil siswa.":"Semangat belajar, raih nilai terbaikmu!";
   if(isTeacher){
     box.innerHTML=`<div class="teacher-tools"><button class="btn btn-primary" onclick="openAddMaterial()">＋ Tambah Materi</button><button class="btn btn-light" onclick="openAddQuestion()">＋ Tambah Soal</button><button class="btn btn-light" onclick="seedSampleData()">Isi data contoh</button></div><div class="panel"><h3>Materi yang tersedia</h3><div id="teacherMaterials">Memuat...</div></div><div class="panel" style="margin-top:18px"><h3>Hasil kuis siswa</h3><div id="teacherResults">Memuat...</div></div>`;
     loadTeacherData();
@@ -217,7 +215,7 @@ async function loadTeacherData(){
   if(m)m.innerHTML=materials.length?`<div class="table-wrap"><table class="result-table"><tr><th>Materi</th><th>Mapel</th><th>Kelas</th><th></th></tr>${materials.map(x=>`<tr><td>${escapeHtml(x.title)}</td><td>${escapeHtml(x.subject)}</td><td>${x.grade}</td><td><button class="text-link" onclick="deleteMaterial('${x.id}')">Hapus</button></td></tr>`).join("")}</table></div>`:'<div class="empty-state">Belum ada materi. Klik "Isi data contoh" untuk mengisi materi dan soal awal.</div>';
   if(r)r.innerHTML=results.length?`<div class="table-wrap"><table class="result-table"><tr><th>ID siswa</th><th>Mapel</th><th>Kelas</th><th>Nilai</th></tr>${results.map(x=>`<tr><td>${escapeHtml(String(x.student_id).slice(0,8))}…</td><td>${escapeHtml(x.subject)}</td><td>${x.grade}</td><td>${x.score}</td></tr>`).join("")}</table></div>`:'<div class="empty-state">Riwayat masih kosong. Coba kuis pertamamu!</div>';
 }
-function teacherOnly(){if(!requireLogin())return false;if(currentProfile?.role!=="teacher"){toast("Fitur ini hanya untuk akun guru.");return false}return true}
+function teacherOnly(){if(!requireLogin())return false;if(currentProfile?.role!=="teacher"){toast("Fitur ini khusus akun guru.");return false}return true}
 async function openAddMaterial(){
   if(!teacherOnly())return;
   document.getElementById("contentModalBody").innerHTML=`<h2>Tambah materi</h2><form onsubmit="saveMaterial(event)"><div class="field"><label>Kelas</label><select id="newMatGrade"><option>7</option><option>8</option><option>9</option></select></div><div class="field"><label>Mata pelajaran</label><select id="newMatSubject">${SUBJECTS.map(([n])=>`<option>${escapeHtml(n)}</option>`).join("")}</select></div><div class="field"><label>Bab / topik</label><input id="newMatChapter" required></div><div class="field"><label>Judul materi</label><input id="newMatTitle" required></div><div class="field"><label>Ringkasan</label><textarea id="newMatSummary" rows="2" style="width:100%;padding:12px;border:1px solid #e9ecf4;border-radius:10px"></textarea></div><div class="field"><label>Isi materi</label><textarea id="newMatContent" rows="7" required style="width:100%;padding:12px;border:1px solid #e9ecf4;border-radius:10px"></textarea></div><button class="btn btn-primary btn-full">Simpan materi</button></form>`;
@@ -242,7 +240,7 @@ async function saveQuestion(e){
 }
 async function deleteMaterial(id){
   if(!teacherOnly())return;
-  if(!window.confirm("Hapus materi ini?"))return;
+  if(!window.confirm("Yakin mau menghapus materi ini?"))return;
   try{await db.collection("materials").doc(id).delete()}catch(error){toast(error.message);return}
   toast("Materi dihapus.");loadDashboard();
 }
