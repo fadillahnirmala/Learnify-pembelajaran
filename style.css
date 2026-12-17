@@ -59,7 +59,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .hero-art{min-height:520px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at center,rgba(117,91,255,.11),rgba(255,255,255,0) 68%)}
 .art-orbit{position:absolute;width:490px;height:490px;border:1px dashed #d9d0ff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
 .orbit-two{width:390px;height:390px;border-color:#eee9ff}
-.study-card{width:min(400px,82%);min-height:440px;background:#fff;padding:28px;border-radius:34px;box-shadow:0 28px 75px rgba(57,43,130,.13);position:relative;z-index:2;transform:rotate(-3deg);display:flex;flex-direction:column;justify-content:space-between}
+.study-card{width:min(400px,82%);min-height:440px;background:#fff;padding:28px;border-radius:34px;box-shadow:0 28px 75px rgba(57,43,130,.13);position:relative;z-index:2;transform:rotate(-2deg);display:flex;flex-direction:column;justify-content:space-between}
 .study-card-top,.study-card-bottom{display:flex;align-items:center;justify-content:space-between}
 .study-card-top{font-size:11px;letter-spacing:1.6px;font-weight:800;color:#7c849b;gap:9px}
 .mini-icon{font-size:24px;color:#ffb84d}.live-pill{background:#e5faf3;color:#20ae86;padding:8px 12px;border-radius:20px;font-size:10px;letter-spacing:1px}
