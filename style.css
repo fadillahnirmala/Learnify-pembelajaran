@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .page{display:none}.page.active{display:block}.hidden{display:none!important}
 
 /* BERANDA / HERO */
-.hero{min-height:680px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px;padding-top:48px;padding-bottom:42px}
+.hero{min-height:640px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px;padding-top:48px;padding-bottom:42px}
 .hero-copy{max-width:690px}
 .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--purple);font-size:13px;font-weight:800;letter-spacing:2.2px;margin-bottom:22px}
 .eyebrow-dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
