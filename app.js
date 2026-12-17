@@ -81,15 +81,18 @@ function toggleAuthMode(){authMode=authMode==="login"?"signup":"login";updateAut
 function updateAuthModal(){
   const signup=authMode==="signup";
   document.getElementById("authTitle").textContent=signup?"Daftar akun Learnify":"Login ke akunmu";
-  document.getElementById("authDescription").textContent=signup?"Buat akun gratis dan mulai belajar hari ini.":"Yuk lanjutkan belajarmu.";  document.getElementById("signupFields").classList.toggle("hidden",!signup);
+  document.getElementById("authDescription").textContent=signup?"Buat akun gratis dan mulai belajar hari ini.":"Yuk lanjutkan belajarmu.";
+  document.getElementById("signupFields").classList.toggle("hidden",!signup);
   document.getElementById("authName").required=signup;
-  document.getElementById("authSwitchText").textContent=signup?""Sudah punya akun Learnify?":"Belum punya akun Learnify?";
-  document.getElementById("authSwitchText").textContent=signup?"Sudah punya akun Learnify?":"Belum punya akun Learnify?";  document.getElementById("authSubmit").textContent=signup?"Daftar":"Masuk";
+  document.getElementById("authSwitchText").textContent=signup?"Sudah punya akun Learnify?":"Belum punya akun Learnify?";
+  document.getElementById("authSwitchButton").textContent=signup?"Masuk":"Daftar sekarang";
+  document.getElementById("authSubmit").textContent=signup?"Daftar":"Masuk";
 }
-async function submitAuth(event){
+
+async function handleAuth(event){
   event.preventDefault();
-  if(!firebaseReady()){toast("Isi konfigurasi Firebase di app.js terlebih dahulu.");return}
-  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
   try{
     if(authMode==="signup"){
       const full_name=document.getElementById("authName").value.trim(),grade=Number(document.getElementById("authGrade").value);
