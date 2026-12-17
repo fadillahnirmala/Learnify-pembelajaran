@@ -167,7 +167,7 @@ async function startQuiz(){
   if(!data.length)data=builtinQuestions(grade,subject);
   if(!data.length){area.innerHTML='<div class="empty-state">Belum ada soal untuk mata pelajaran ini. Guru dapat menambahkan soal melalui dashboard guru.</div>';return}
   for(let i=data.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[data[i],data[j]]=[data[j],data[i]]}
-  activeQuiz=data.slice(0,5);quizIndex=0;quizAnswers=Array(activeQuiz.length).fill(null);renderQuestion();
+  activeQuiz=data.slice(0,QUIZ_LENGTH);quizIndex=0;quizAnswers=Array(activeQuiz.length).fill(null);renderQuestion();
 }
 function renderQuestion(){
   const q=activeQuiz[quizIndex],letters=["a","b","c","d"],progress=(quizIndex/activeQuiz.length)*100;
