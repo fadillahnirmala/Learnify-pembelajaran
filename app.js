@@ -40,7 +40,7 @@ function authMessage(err){
     "auth/invalid-credential":"Email atau password salah.",
     "auth/user-not-found":"Email atau password salah.",
     "auth/wrong-password":"Email atau password salah.",
-    "auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
+    "auth/too-many-requests":"Terlalu banyak percobaan. Silakan coba lagi nanti.",
     "auth/network-request-failed":"Koneksi internetmu bermasalah.",
     "auth/operation-not-allowed":"Login Email/Password belum diaktifkan di Firebase Authentication."
   };
