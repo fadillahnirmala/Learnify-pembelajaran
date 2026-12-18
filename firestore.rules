@@ -10,7 +10,7 @@ service cloud.firestore {
     }
     function isTeacher() {
       return signedIn()
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher'; // peran dicek dari koleksi users
     }
 
     // Profil pengguna. Peran guru hanya bisa diubah manual lewat Firebase Console.
