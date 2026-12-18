@@ -30,7 +30,7 @@ service cloud.firestore {
 
     // Soal hanya untuk pengguna yang sudah masuk.
     match /questions/{id} {
-      allow read: if signedIn() && (resource.data.is_active == true || isTeacher());
+     allow read: if signedIn() && (resource.data.is_active == true || isTeacher()); // siswa hanya soal aktif
       allow create, update, delete: if isTeacher();
     }
 
