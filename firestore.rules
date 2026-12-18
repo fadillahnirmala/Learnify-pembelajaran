@@ -14,7 +14,7 @@ service cloud.firestore {
     }
 
     // Profil pengguna. Peran guru hanya bisa diubah manual lewat Firebase Console (bukan dari aplikasi).
-    match /users/{uid} {
+    match /users/{uid} { // dokumen profil, id = uid
       allow read: if signedIn() && (request.auth.uid == uid || isTeacher());
       allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.role == 'student'
