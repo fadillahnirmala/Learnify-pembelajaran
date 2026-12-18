@@ -113,7 +113,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .step-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .2s,box-shadow .2s}.step-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.step-card h3{font-size:19px;margin:14px 0 6px}.step-card p{color:var(--muted);font-size:14px}
 .how-note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}.how-cta{display:flex;justify-content:center;margin-top:18px}
 @media(max-width:760px){.steps-grid{grid-template-columns:1fr}.how-section{padding-bottom:48px}}
-
+.faq-section{padding-bottom:78px}.faq-list{display:grid;gap:12px;max-width:900px}
 
 
 /* RESPONSIVE */
