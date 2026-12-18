@@ -35,7 +35,7 @@ service cloud.firestore {
     }
 
     // Siswa hanya bisa menyimpan dan membaca nilainya sendiri. Guru bisa membaca semua.
-    match /quiz_results/{id} {
+    match /quiz_results/{id} { // riwayat nilai kuis
       allow read: if signedIn() && (resource.data.student_id == request.auth.uid || isTeacher());
       allow create: if signedIn()
         && request.resource.data.student_id == request.auth.uid
