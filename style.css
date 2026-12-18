@@ -109,6 +109,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .hero-badges{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.hero-badges li{background:var(--purple-soft);color:var(--purple-dark);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
 .hero h1 span{background:linear-gradient(transparent 68%,rgba(109,74,255,.16) 68%);padding:0 4px;border-radius:4px}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.floating-note{animation:floaty 4.5s ease-in-out infinite}.note-bottom{animation-delay:1.2s}
+.how-section{padding-bottom:70px}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 
 /* RESPONSIVE */
 @media(max-width:1100px){.topbar{height:86px}.main-nav{gap:18px}.main-nav a{font-size:15px}.brand{font-size:28px}.hero{min-height:590px;gap:20px}.hero h1{font-size:clamp(44px,5.5vw,64px);letter-spacing:-3px}.hero-copy>p{font-size:17px}.hero-art{min-height:440px}.study-card{min-height:390px}.study-illustration{height:220px}.note-top{right:-8px}.subject-grid{grid-template-columns:repeat(4,1fr)}}
