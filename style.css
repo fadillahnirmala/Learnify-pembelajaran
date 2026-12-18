@@ -114,6 +114,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .how-note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}.how-cta{display:flex;justify-content:center;margin-top:18px}
 @media(max-width:760px){.steps-grid{grid-template-columns:1fr}.how-section{padding-bottom:48px}}
 .faq-section{padding-bottom:78px}.faq-list{display:grid;gap:12px;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .2s,box-shadow .2s}.faq-item[open]{border-color:var(--purple);box-shadow:var(--shadow)}
+
 
 
 /* RESPONSIVE */
