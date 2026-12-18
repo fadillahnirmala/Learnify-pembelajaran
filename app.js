@@ -1,3 +1,4 @@
+// Learnify
 // 1. Ganti nilai di bawah dengan konfigurasi dari Firebase Console:
 //    Project settings > General > Your apps > Web app > SDK setup and configuration (Config).
 //    Nilai ini aman berada di frontend. Keamanan data diatur oleh firestore.rules.
