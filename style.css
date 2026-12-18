@@ -115,7 +115,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 @media(max-width:760px){.steps-grid{grid-template-columns:1fr}.how-section{padding-bottom:48px}}
 .faq-section{padding-bottom:78px}.faq-list{display:grid;gap:12px;max-width:900px}
 .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .2s,box-shadow .2s}.faq-item[open]{border-color:var(--purple);box-shadow:var(--shadow)}
-
+.faq-item summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:"+";color:var(--purple);font-size:24px;font-weight:700;line-height:1}.faq-item[open] summary::after{content:"\2013"}
 
 
 /* RESPONSIVE */
