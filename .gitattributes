@@ -1,2 +1,4 @@
 *.css linguist-detectable=true linguist-generated=false linguist-vendored=false
 *.js linguist-detectable=true linguist-generated=false linguist-vendored=false
+*.css linguist-language=CSS
+*.js linguist-language=JavaScript
