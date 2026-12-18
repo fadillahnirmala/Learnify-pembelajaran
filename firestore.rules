@@ -3,6 +3,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ===== FUNGSI BANTU =====
+
     function signedIn() {
       return request.auth != null; // true jika sudah login
     }
