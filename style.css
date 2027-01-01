@@ -128,7 +128,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .grade-emoji{transition:transform .2s}.grade-card:hover .grade-emoji{transform:rotate(-10deg) scale(1.12)}
 footer{background:#fff;border-top:5px solid var(--yellow)}.footer-inner{border-top:0}.nav-actions .btn-ghost{font-weight:800}
 .stats-strip div:nth-child(2) b{color:#9ff0d4}.stats-strip div:nth-child(3) b{color:#ffb3cf}.stats-strip div:nth-child(4) b{color:#a9d8ff}
-
+.note-bottom{background:#caf6e8;border-radius:10px;rotate:-3deg}
 
 
 
