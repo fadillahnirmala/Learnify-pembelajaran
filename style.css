@@ -8,7 +8,14 @@
   --muted:#667792;
   --line:#e3e6f0;
   --white:#fff;
-  --green:#2fbf94;
+  --green:#20c9a6;
+  --pink:#ff5fa2;
+  --orange:#ff9a2e;
+  --yellow:#ffd43b;
+  --wood:#c68b55;
+  --board:#34705a;
+  --grad:linear-gradient(120deg,#7c4dff,#b44dff 55%,#ff5fa2);
+
   --shadow:0 18px 45px rgba(46,35,112,.10);
 
 
