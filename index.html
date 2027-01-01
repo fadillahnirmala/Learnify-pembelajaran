@@ -138,6 +138,18 @@
       <p class="how-note">Nilai terbaru muncul di bagian paling atas.</p>
     </section>
 
+    <section id="jadwalPage" class="page wrap content-page">
+  <div class="page-heading"><div class="eyebrow">ATUR WAKTUMU</div><h1>Jadwal belajar rutin</h1><p>Buat jadwalmu sendiri. Jadwal tersimpan di browser perangkat ini.</p></div>
+  <form id="jadwalForm" class="panel jadwal-form">
+    <div class="field"><label for="jadwalHari">Hari</label><select id="jadwalHari"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option></select></div>
+    <div class="field"><label for="jadwalJam">Jam</label><input id="jadwalJam" type="time" required></div>
+    <div class="field"><label for="jadwalMapel">Mata pelajaran</label><select id="jadwalMapel"></select></div>
+    <div class="field"><label for="jadwalCatatan">Catatan</label><input id="jadwalCatatan" type="text" maxlength="80" placeholder="Contoh: latihan pecahan"></div>
+    <button class="btn btn-primary" type="submit">Tambah Jadwal</button>
+  </form>
+  <div id="jadwalList"></div>
+</section>
+
     <section id="aboutPage" class="page wrap content-page"><div class="page-heading"><div class="eyebrow">TENTANG LEARNIFY</div><h1>Belajar adalah sebuah perjalanan.</h1><p>Learnify membantu siswa SMP belajar melalui materi dan latihan soal dalam satu tempat.</p></div>
       <div class="about-grid">
       <article class="step-card"><span class="grade-emoji">🎓</span><h3>Untuk siapa</h3><p>Siswa SMP kelas 7, 8, dan 9.</p></article>
