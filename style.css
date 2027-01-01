@@ -120,7 +120,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .main-nav a.aktif{background:var(--purple);color:#fff}.reveal{opacity:0;translate:0 24px;transition:opacity .5s,translate .5s}.reveal.muncul{opacity:1;translate:0 0}.lihat-password{display:flex;gap:8px;align-items:center;font-size:13px}
 .scroll-bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:60}.to-top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border:0;border-radius:50%;background:var(--grad);color:#fff;font-size:22px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:30}.to-top.tampil{opacity:1;pointer-events:auto}
 .faq-list{margin-inline:auto}.faq-item{border:2px solid #eeeaff;box-shadow:0 5px 0 #ece8fb}.footer-note{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px}.subject-chip{cursor:pointer}
-
+.step-card{border:2px solid #eeeaff;border-top:6px solid var(--purple);box-shadow:0 6px 0 #ece8fb}.step-card:nth-child(2){border-top-color:var(--pink)}.step-card:nth-child(3){border-top-color:var(--orange)}.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 
 
 
