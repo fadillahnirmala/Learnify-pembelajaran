@@ -185,7 +185,10 @@ async function readMaterial(id){
   document.getElementById("contentModalBody").innerHTML=`<div class="eyebrow">${escapeHtml(data.subject)} · KELAS ${data.grade}</div><h2>${escapeHtml(data.title)}</h2><p style="color:#8a91a1;font-size:12px">${escapeHtml(data.chapter||"")}</p><div class="content-body">${escapeHtml(data.content||data.summary||"Isi materi belum tersedia.")}</div>`;
   document.getElementById("contentModal").classList.add("show");
 }
-function closeContent(){document.getElementById("contentModal").classList.remove("show")}
+function closeContent() {
+  const modal = document.getElementById("contentModal");
+  if (modal) modal.classList.remove("show");
+}
 
 async function startQuiz(){
   if(!requireLogin())return;
