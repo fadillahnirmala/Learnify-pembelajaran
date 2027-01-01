@@ -161,7 +161,8 @@ function builtinQuestions(grade,subject){
   return SEED_QUESTIONS.filter(r=>r[0]===grade&&r[1]===subject).map(([g,subj,q,a,b,c,d,correct,explain],i)=>({id:`seed-${g}-${i}`,grade:g,subject:subj,question_text:q,option_a:a,option_b:b,option_c:c,option_d:d,correct_option:correct,explanation:explain,is_active:true}));
 }
 async function loadMaterials(){
-  const list=document.getElementById("materialList");
+ const list = document.getElementById("materialList");
+if (!list) return;
   if(!firebaseReady()){list.innerHTML='<div class="empty-state">Hubungkan Firebase di app.js dan publikasikan firestore.rules untuk menampilkan materi.</div>';return}
   const grade=Number(document.getElementById("materialGrade").value),subject=document.getElementById("materialSubject").value;
   let query=db.collection("materials").where("grade","==",grade);
