@@ -123,7 +123,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .step-card{border:2px solid #eeeaff;border-top:6px solid var(--purple);box-shadow:0 6px 0 #ece8fb}.step-card:nth-child(2){border-top-color:var(--pink)}.step-card:nth-child(3){border-top-color:var(--orange)}.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .modal{border-top:8px solid var(--purple)}.tombol-modul{text-decoration:none}
 .page-heading{background:#fff;border:2px solid #eeeaff;border-left:10px solid var(--purple)}.course-card,.material-card,.panel,.quiz-card,.metric{border:2px solid #eeeaff;box-shadow:0 6px 0 #ece8fb}.quiz-progress span{background:var(--grad)}
-
+.subject-band{background:rgba(241,236,255,.85)}.subject-chip{border:2px solid #fff;border-bottom:5px solid #b9a4ff}.subject-chip:nth-child(3n+2){border-bottom-color:#ff9dc4}.subject-chip:nth-child(3n){border-bottom-color:#ffd66b}
 
 
 /* RESPONSIVE */
