@@ -10,6 +10,16 @@
   --white:#fff;
   --green:#2fbf94;
   --shadow:0 18px 45px rgba(46,35,112,.10);
+
+
+/* WARNA TAMBAHAN LEARNIFY */
+--grad: linear-gradient(135deg, #7c4dff, #ff5fa2, #ff9a2e);
+--pink: #ff5fa2;
+--orange: #ff9a2e;
+--yellow: #ffd21f;
+--wood: #e8c66a;
+--board: #39785e;
+
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -22,7 +32,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;letter-spacing:-1.5px;white-space:nowrap}
 .brand-mark{width:47px;height:47px;display:grid;place-items:center;background:var(--grad);color:#fff;border-radius:14px;font-size:26px;letter-spacing:0;box-shadow:0 5px 14px rgba(124,77,255,.3)}
 .brand-dot{color:var(--pink);margin-left:-10px}
-.main-nav{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #eeeaff;border-radius:18px;padding:7px 9px;box-shadow:0 5px 16px rgba(60,40,140,.06)}
+.main-nav{display:flex;align-items:center;gap:6px;background:#ffffff;border:2px solid #eeeaff;border-radius:18px;padding:7px 9px;box-shadow:0 5px 16px rgba(60,40,140,.06)}
 .main-nav a{color:#554f75;text-decoration:none;font-size:16px;font-weight:700;padding:8px 16px;border-radius:11px;transition:.2s}
 .main-nav a:hover{color:var(--purple)}
 .nav-actions{display:flex;align-items:center;gap:22px}
@@ -108,7 +118,6 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 
 /* MODAL DAN NOTIFIKASI */
 .modal-backdrop{position:fixed;inset:0;background:rgba(20,25,45,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modal-backdrop.show{display:flex}.modal{width:min(460px,100%);background:#fff;border-radius:22px;padding:32px;position:relative;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}.modal-wide{width:min(780px,100%)}.modal-close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:27px;color:var(--muted)}.modal-brand{margin-bottom:20px}.modal h2{font-size:25px;margin-bottom:8px}.modal>p{color:var(--muted);font-size:14px;margin-bottom:20px}.modal .field{margin:14px 0}.auth-switch{text-align:center;font-size:13px;margin-top:18px}.auth-switch button{border:0;background:none;color:var(--purple);font-weight:800}.toast{position:fixed;top:90px;right:20px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.content-body{font-size:15px;line-height:1.9;color:#454258;white-space:pre-wrap;padding:17px;background:#fff;border-radius:12px;border:1px solid var(--line)}.content-body h2{margin-top:20px}
-
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--purple);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}.skip-link:focus{left:16px}
 .noscript-note{background:#fff4e5;color:#8a4b00;text-align:center;padding:12px 18px;font-size:14px;font-weight:600}
 .topbar{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -160,3 +169,107 @@ main{overflow-x:clip}
 @media(max-width:1100px){.topbar{padding:0 20px}.main-nav a{padding:7px 9px;font-size:14px}.wrap{width:min(100% - 48px,1450px)}}
 @media(max-width:900px){.topbar{height:76px;padding:0 16px}.brand{font-size:23px}.brand-mark{width:38px;height:38px}.menu-toggle{display:block;order:3}.main-nav{display:none;position:absolute;top:81px;left:10px;right:10px;flex-direction:column;align-items:stretch}.main-nav.open{display:flex}.nav-actions{margin-left:auto;gap:6px}.nav-actions .btn{padding:9px 12px;font-size:13px}}
 @media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.stats-strip{grid-template-columns:repeat(2,1fr);padding:20px;border-width:8px}.hero h1::after{display:none}}
+
+/* PERBAIKAN LABEL TEMAN BELAJAR */
+.hero .eyebrow {
+    background: #f7ecc0 !important;
+    color: #5C4100 !important;
+    padding: 9px 20px;
+    border: 2px solid #eac34d;
+    border-radius: 12px;
+    box-shadow: 0 5px 0 #cbaa31;
+    rotate: -1deg;
+    font-weight: 800;
+}
+
+
+/* WARNA KARTU MATA PELAJARAN */
+.course-card {
+    background: linear-gradient(135deg, #f1edff, #ffffff) !important;
+    border: 2px solid #ded5ff !important;
+    border-bottom: 6px solid #8b6cff !important;
+    border-radius: 20px;
+    padding: 23px;
+    transition: .25s ease;
+}
+
+/* MATEMATIKA */
+.course-card:nth-child(1) {
+    background: linear-gradient(135deg, #eee8ff, #ffffff) !important;
+    border-bottom-color: #8055e8 !important;
+}
+
+/* BAHASA INDONESIA */
+.course-card:nth-child(2) {
+    background: linear-gradient(135deg, #e5f5ff, #ffffff) !important;
+    border-bottom-color: #45a9e8 !important;
+}
+
+/* BAHASA INGGRIS */
+.course-card:nth-child(3) {
+    background: linear-gradient(135deg, #ffe8f1, #ffffff) !important;
+    border-bottom-color: #ed72a5 !important;
+}
+
+/* IPA */
+.course-card:nth-child(4) {
+    background: linear-gradient(135deg, #e4f8ed, #ffffff) !important;
+    border-bottom-color: #45bd87 !important;
+}
+
+/* IPS */
+.course-card:nth-child(5) {
+    background: linear-gradient(135deg, #fff4dc, #ffffff) !important;
+    border-bottom-color: #eeb64e !important;
+}
+
+/* INFORMATIKA */
+.course-card:nth-child(6) {
+    background: linear-gradient(135deg, #e5f0ff, #ffffff) !important;
+    border-bottom-color: #568eea !important;
+}
+
+/* PENDIDIKAN PANCASILA */
+.course-card:nth-child(7) {
+    background: linear-gradient(135deg, #ffece5, #ffffff) !important;
+    border-bottom-color: #ed956f !important;
+}
+
+/* AGAMA */
+.course-card:nth-child(8) {
+    background: linear-gradient(135deg, #f4eaff, #ffffff) !important;
+    border-bottom-color: #a477dc !important;
+}
+
+/* PJOK */
+.course-card:nth-child(9) {
+    background: linear-gradient(135deg, #e2f8f5, #ffffff) !important;
+    border-bottom-color: #43bcae !important;
+}
+
+/* EFEK KETIKA DISOROT */
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(109, 74, 255, .13);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
