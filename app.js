@@ -51,7 +51,20 @@ function authMessage(err){
   };
   return map[err.code]||err.message;
 }
-function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3000)}
+function toast(message){
+  const el = document.getElementById("toast");
+
+  if (!el) return;
+
+  el.textContent = message;
+  el.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 3000);
+}
 function showPage(name){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   const page=document.getElementById(name+"Page"); if(page) page.classList.add("active");
