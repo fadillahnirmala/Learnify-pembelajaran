@@ -8,7 +8,7 @@ window.MODUL_PDF = {
     "ips": "IPS",
     "informatika": "INFORMATIKA",
     "pendidikan pancasila": "PPKN",
-    "pendidikan agama dan budi pekerti": "pendididkan agama",
+    "pendidikan agama dan budi pekerti": "pendidikan agama",
     "pjok": "PJOK",
     "seni budaya": "Seni buddaya",
     "prakarya": "Prakarya",
