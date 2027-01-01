@@ -85,7 +85,7 @@ function updateNav(){
   else box.innerHTML=`<button class="btn btn-ghost" onclick="openAuth('login')">Masuk</button><button class="btn btn-primary" onclick="openAuth('signup')">Daftar Gratis</button>`;
 }
 async function loadUser(user){
-  if(!firebaseReady())return;
+  if (!firebaseReady() || !user) return;
   currentUser=user;
   try{
     const snap=await db.collection("users").doc(user.uid).get();
