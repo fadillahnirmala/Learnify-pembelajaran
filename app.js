@@ -229,7 +229,8 @@ async function nextQuestion(){
   window.lastQuizReview=review;
 }
 function showQuizReview(){
-  const rows=window.lastQuizReview||[];
+  const rows = Array.isArray(window.lastQuizReview)
+  ? window.lastQuizReview : [];
   document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card"><h2>Pembahasan jawabanmu</h2>${rows.map((q,i)=>`<div style="padding:15px 0;border-bottom:1px solid #eee"><b>${i+1}. ${escapeHtml(q.question_text)}</b><p style="font-size:12px">Jawaban kamu: ${escapeHtml(q.userAnswer||"-")} · Kunci: ${escapeHtml(q.correct_option)}</p><p style="font-size:12px;color:#718096">${escapeHtml(q.explanation||"Terus berlatih agar makin paham.")}</p></div>`).join("")}<button class="btn btn-light" style="margin-top:15px" onclick="showPage('dashboard')">Buka Dashboard</button></div>`;
 }
 async function loadDashboard(){
