@@ -25,7 +25,7 @@
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans','Plus Jakarta Sans',Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.7}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
-.wrap{width:min(100% - 72px,1440px);margin-inline:auto}
+.wrap{width:min(100% - 126px,1450px);margin-inline:auto}
 
 /* NAVBAR */
 .topbar{height:92px;padding:0 63px 0;display:flex;align-items:center;justify-content:space-between;gap:28px;position:sticky;top:0;z-index:20}
