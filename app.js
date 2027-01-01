@@ -137,7 +137,8 @@ async function loadCourses(){
   document.getElementById("courseGrid").innerHTML=SUBJECTS.map(([name,icon])=>`<button class="course-card" onclick="openSubject('${encodeURIComponent(name)}',${grade})"><span class="course-icon">${icon}</span><b>${name}</b><small>Kelas ${grade} SMP · Buka materi dan latihan →</small></button>`).join("");
 }
 async function openSubject(encoded,grade){
-  const subject=decodeURIComponent(encoded);document.getElementById("materialGrade").value=grade;document.getElementById("materialSubject").value=subject;showPage("materials");
+  const subject = decodeURIComponent(encoded || "");
+if (!subject) return;document.getElementById("materialGrade").value=grade;document.getElementById("materialSubject").value=subject;showPage("materials");
 }
 
 // Data bawaan: dipakai otomatis kalau Firestore belum berisi materi/soal, supaya siswa langsung bisa belajar.
