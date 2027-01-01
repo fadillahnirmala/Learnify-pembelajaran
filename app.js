@@ -99,7 +99,11 @@ async function loadUser(user){
   }catch(error){console.error(error);toast("Profil gagal dimuat. Coba muat ulang halaman.");currentProfile={id:user.uid,full_name:"Siswa",grade:7,role:"student"}}
   updateNav();
 }
-function openAuth(mode){authMode=mode;updateAuthModal();document.getElementById("authModal").classList.add("show")}
+function openAuth(mode) {
+  authMode = mode;
+  updateAuthModal();
+  document.getElementById("authModal").classList.add("show");
+}
 function closeAuth() {
   const modal = document.getElementById("authModal");
   if (modal) modal.classList.remove("show");
