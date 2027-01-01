@@ -18,7 +18,8 @@ service cloud.firestore {
       allow read: if signedIn() && (request.auth.uid == uid || isTeacher());
       allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.role == 'student'
-        && request.resource.data.grade in [7, 8, 9];
+        && request.resource.data.grade is int
+&& request.resource.data.grade in [7, 8, 9];
       allow update, delete: if false;
     }
 
