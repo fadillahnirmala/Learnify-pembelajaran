@@ -108,7 +108,10 @@ function closeAuth() {
   const modal = document.getElementById("authModal");
   if (modal) modal.classList.remove("show");
 }
-function toggleAuthMode(){authMode=authMode==="login"?"signup":"login";updateAuthModal()}
+function toggleAuthMode() {
+  authMode = authMode === "login" ? "signup" : "login";
+  updateAuthModal();
+}
 function updateAuthModal(){
   const signup=authMode==="signup";
   document.getElementById("authTitle").textContent=signup?"Buat akun Learnify":"Masuk ke akunmu";  document.getElementById("authDescription").textContent=signup?"Buat akun gratis dan mulai belajar sekarang.":"Yuk lanjutkan belajarmu hari ini.";
