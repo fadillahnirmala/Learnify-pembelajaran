@@ -80,7 +80,11 @@ function renderSubjects(){
   ["materialSubject","quizSubject"].forEach(id=>{const el=document.getElementById(id);el.innerHTML=(id==="materialSubject"?'<option value="">Semua mata pelajaran</option>':"")+SUBJECTS.map(([n])=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");});
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function selectGrade(grade){document.getElementById("gradeFilter").value=grade;showPage("courses")}
+function selectGrade(grade) {
+  if (![7, 8, 9].includes(Number(grade))) return;
+  document.getElementById("gradeFilter").value = grade;
+  showPage("courses");
+}
 function updateNav(){
   const box=document.getElementById("navActions");
   if(currentUser){box.innerHTML=`<button class="btn btn-ghost" onclick="showPage('dashboard')">Dashboard</button><button class="btn btn-primary" onclick="logout()">Keluar</button>`;}
