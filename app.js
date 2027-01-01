@@ -94,7 +94,10 @@ async function loadUser(user){
   updateNav();
 }
 function openAuth(mode){authMode=mode;updateAuthModal();document.getElementById("authModal").classList.add("show")}
-function closeAuth(){document.getElementById("authModal").classList.remove("show")}
+function closeAuth() {
+  const modal = document.getElementById("authModal");
+  if (modal) modal.classList.remove("show");
+}
 function toggleAuthMode(){authMode=authMode==="login"?"signup":"login";updateAuthModal()}
 function updateAuthModal(){
   const signup=authMode==="signup";
