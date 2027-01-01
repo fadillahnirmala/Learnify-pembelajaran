@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans','Plus Jakarta Sans',Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.7}
+body{font-family:'DM Sans','Plus Jakarta Sans',Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.7;background-color:#fffcf4}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .wrap{width:min(100% - 126px,1450px);margin-inline:auto}
 
