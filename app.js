@@ -765,7 +765,9 @@ document.addEventListener("click",e=>{
   switch(el.dataset.action){
     case "open-auth":openAuth(el.dataset.mode);break;
     case "select-grade":selectGrade(Number(el.dataset.grade));break;
-    case "toggle-nav":document.querySelector(".main-nav").classList.toggle("open");break;
+    case "toggle-nav":
+  document.querySelector(".main-nav")?.classList.toggle("open");
+  break;
     case "start-quiz":startQuiz();break;
     case "close-auth":closeAuth();break;
     case "close-content":closeContent();break;
