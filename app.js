@@ -33,7 +33,9 @@ function initFirebase(){
   });
 }
 function ts(){return firebase.firestore.FieldValue.serverTimestamp()}
-function toDate(v){return v&&v.toDate?v.toDate():new Date()}
+function toDate(v) {
+  return v?.toDate ? v.toDate() : new Date();
+}
 function authMessage(err){
   const map={
     "auth/invalid-email":"Format email belum benar.",
@@ -129,16 +131,15 @@ async function handleAuth(event){
   }catch(error){signingUp=false;toast(authMessage(error));return}
   closeAuth();toast(authMode==="signup"?"Yeay, akunmu berhasil dibuat! Selamat belajar!":"Selamat datang di Learnify!");showPage("dashboard");
 }
-async function logout(){if (auth && currentUser) await auth.signOut();currentUser=null;currentProfile=null;updateNav();showPage("home");toast("Sampai jumpa, tetap semangat belajar!")}
+async function logout(){if(auth)await auth.signOut();currentUser=null;currentProfile=null;updateNav();showPage("home");toast("Sampai jumpa, tetap semangat belajar!")}
 function requireLogin(){if(!currentUser){openAuth("login");toast("Login dulu ya untuk memakai fitur ini.");return false}return true}
 
 async function loadCourses(){
-  const grade = Number(document.getElementById("gradeFilter").value) || 7;
+  const grade=Number(document.getElementById("gradeFilter").value);
   document.getElementById("courseGrid").innerHTML=SUBJECTS.map(([name,icon])=>`<button class="course-card" onclick="openSubject('${encodeURIComponent(name)}',${grade})"><span class="course-icon">${icon}</span><b>${name}</b><small>Kelas ${grade} SMP · Buka materi dan latihan →</small></button>`).join("");
 }
 async function openSubject(encoded,grade){
-  const subject = decodeURIComponent(encoded || "");
-if (!subject) return;document.getElementById("materialGrade").value=grade;document.getElementById("materialSubject").value=subject;showPage("materials");
+  const subject=decodeURIComponent(encoded);document.getElementById("materialGrade").value=grade;document.getElementById("materialSubject").value=subject;showPage("materials");
 }
 
 // Data bawaan: dipakai otomatis kalau Firestore belum berisi materi/soal, supaya siswa langsung bisa belajar.
