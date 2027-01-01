@@ -166,7 +166,9 @@ if (!list) return;
   if(!firebaseReady()){list.innerHTML='<div class="empty-state">Hubungkan Firebase di app.js dan publikasikan firestore.rules untuk menampilkan materi.</div>';return}
   const grade=Number(document.getElementById("materialGrade").value),subject=document.getElementById("materialSubject").value;
   let query=db.collection("materials").where("grade","==",grade);
-  if(subject)query=query.where("subject","==",subject);
+  if (subject) {
+  query = query.where("subject", "==", subject);
+}
   let data;
   try{const snap=await query.get();data=snap.docs.map(d=>({id:d.id,...d.data()}))}
   catch(error){console.warn(error);data=[]}
