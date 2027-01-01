@@ -204,7 +204,7 @@ async function startQuiz(){
   for(let i=data.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[data[i],data[j]]=[data[j],data[i]]}
   activeQuiz=data.slice(0,QUIZ_LENGTH);quizIndex=0;quizAnswers=Array(activeQuiz.length).fill(null);renderQuestion();
 }
-function renderQuestion(){
+  if (!activeQuiz.length) return;
   const q=activeQuiz[quizIndex],letters=["a","b","c","d"],progress=(quizIndex/activeQuiz.length)*100;
   document.getElementById("quizArea").innerHTML=`<div class="panel quiz-card"><div style="display:flex;justify-content:space-between;font-size:12px;color:#7a8496"><b>${escapeHtml(q.subject||"Latihan Kuis")}</b><span>Soal ${quizIndex+1} dari ${activeQuiz.length}</span></div><div class="quiz-progress"><span style="width:${progress}%"></span></div><div class="quiz-question">${escapeHtml(q.question_text)}</div>${letters.map(l=>`<button class="answer-option ${quizAnswers[quizIndex]===l.toUpperCase()?"selected":""}" onclick="chooseAnswer('${l.toUpperCase()}')"><b style="color:#6547e8;margin-right:10px">${l.toUpperCase()}.</b>${escapeHtml(q["option_"+l])}</button>`).join("")}<div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn btn-primary" onclick="nextQuestion()">${quizIndex===activeQuiz.length-1?"Selesai & Lihat Nilai":"Lanjut →"}</button></div></div>`;
 }
