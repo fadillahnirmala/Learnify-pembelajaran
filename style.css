@@ -139,6 +139,8 @@ footer{background:#fff;border-top:5px solid var(--yellow)}.footer-inner{border-t
 .stats-strip div:nth-child(2) b{color:#bae7a7}.stats-strip div:nth-child(3) b{color:#ffb3cf}.stats-strip div:nth-child(4) b{color:#a9d8ff}
 .note-bottom{background:#aef2a8;border-radius:10px;rotate:-3deg}
 .note-top{background:#faf0b0;border-radius:6px;rotate:4deg}
+.pencil{background:#f8e9b2}
+.pencil::after{content:"";position:absolute;left:-4px;top:calc(100% + 2px);border:8.5px solid transparent;border-top:15px solid #6b4a2f;border-bottom:0}
 
 
 
