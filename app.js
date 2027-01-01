@@ -300,7 +300,9 @@ if (!teacherOnly()) return;
   closeContent();toast("Soal baru berhasil disimpan.");
 }
 async function deleteMaterial(id){
-  if(!teacherOnly())return;
+  if (!teacherOnly()) {
+  return;
+}
   if(!window.confirm("Materi ini akan dihapus. Lanjutkan?"))return;
   try{await db.collection("materials").doc(id).delete()}catch(error){toast(error.message);return}
   toast("Materi berhasil dihapus.");loadDashboard();
