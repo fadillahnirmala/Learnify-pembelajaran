@@ -68,7 +68,7 @@ function toast(message){
 function showPage(name){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   const page=document.getElementById(name+"Page"); if(page) page.classList.add("active");
-  document.querySelector(".main-nav").classList.remove("open");
+  document.querySelector(".main-nav")?.classList.remove("open");
   window.scrollTo({top:0,behavior:"smooth"});
   if(name==="courses") loadCourses(); if(name==="materials") loadMaterials(); if(name==="dashboard") loadDashboard();
 }
