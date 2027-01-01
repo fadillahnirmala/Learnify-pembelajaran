@@ -67,7 +67,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .study-illustration{height:260px;background:#f1edff;border-radius:25px;margin:22px 0;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden}
 .book{width:145px;height:190px;position:absolute;border-radius:18px}
 .book-back{background:#9c85f5;transform:rotate(13deg) translate(22px,4px);box-shadow:8px 10px 0 #d5ccff}
-.book-front{background:#fff;border:7px solid #d8ceff;transform:rotate(-9deg) translateX(-16px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--purple);box-shadow:0 8px 0 rgba(101,69,237,.08)}
+.book-front{background:#fff;border:6px solid var(--yellow);transform:rotate(-9deg) translateX(-16px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--purple);box-shadow:0 8px 0 rgba(101,69,237,.08)}
 .book-front b{font-size:36px}.book-front span{font-size:16px;font-weight:800;text-align:center;line-height:1.35;margin-top:9px}
 .pencil{position:absolute;width:17px;height:145px;border-radius:12px;background:#ffc36c;border:4px solid #fff;right:55px;bottom:38px;transform:rotate(35deg);box-shadow:0 3px 7px #d8c9ff}
 .sparkle{position:absolute;color:#ffb84d;font-size:29px}.s1{top:35px;left:42px}.s2{right:42px;top:54px}
@@ -139,8 +139,9 @@ footer{background:#fff;border-top:5px solid var(--yellow)}.footer-inner{border-t
 .stats-strip div:nth-child(2) b{color:#bae7a7}.stats-strip div:nth-child(3) b{color:#ffb3cf}.stats-strip div:nth-child(4) b{color:#a9d8ff}
 .note-bottom{background:#aef2a8;border-radius:10px;rotate:-3deg}
 .note-top{background:#faf0b0;border-radius:6px;rotate:4deg}
-.pencil{background:#f8e9b2}
+.pencil{background:#ebc437}
 .pencil::after{content:"";position:absolute;left:-4px;top:calc(100% + 2px);border:8.5px solid transparent;border-top:15px solid #6b4a2f;border-bottom:0}
+
 
 
 
