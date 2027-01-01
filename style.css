@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .btn-primary{background:var(--purple);color:#fff;box-shadow:0 12px 24px rgba(101,69,237,.16)}
 .btn-primary:hover{background:var(--purple-dark)}
 .btn-ghost{background:transparent;color:var(--ink);padding-inline:16px}
-.btn-light{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-light{background:#fff;border:2px solid #eeeaff;color:var(--ink);box-shadow:0 4px 0 #e9e5fb}
 .btn-light:hover{border-color:var(--purple);color:var(--purple)}
 .btn-lg{padding:18px 29px;font-size:18px;border-radius:17px}
 .btn-full{width:100%;margin-top:10px}
