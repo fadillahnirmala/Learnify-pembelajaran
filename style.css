@@ -64,7 +64,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .study-card-top,.study-card-bottom{display:flex;align-items:center;justify-content:space-between}
 .study-card-top{font-size:11px;letter-spacing:1.6px;font-weight:800;color:#7c849b;gap:9px}
 .mini-icon{font-size:24px;color:#ffb84d}.live-pill{background:#e5faf3;color:#20ae86;padding:8px 12px;border-radius:20px;font-size:10px;letter-spacing:1px}
-.study-illustration{height:260px;background:#f1edff;border-radius:25px;margin:22px 0;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.study-illustration{height:268px;background:radial-gradient(circle at 35% 40%,#43856b,#2c604c);border:8px solid var(--wood);border-radius:24px;margin:20px 0;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden}
 .book{width:145px;height:190px;position:absolute;border-radius:18px}
 .book-back{background:linear-gradient(160deg,#ff8ab8,#ff5f9e);transform:rotate(13deg) translate(22px,4px);box-shadow:-8px 12px 0 rgba(0,0,0,.18)}
 .book-front{background:#fff;border:6px solid var(--yellow);transform:rotate(-9deg) translateX(-16px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--purple);box-shadow:0 8px 0 rgba(101,69,237,.08)}
