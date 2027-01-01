@@ -24,7 +24,9 @@ let activeQuiz = [], quizIndex = 0, quizAnswers = [];
 function firebaseReady(){return !!db}
 function initFirebase(){
   if(!window.firebase || FIREBASE_CONFIG.apiKey.startsWith("ISI_")) return;
- if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+ if (!firebase.apps.length) if (!firebase.apps.length) {
+  firebase.initializeApp(FIREBASE_CONFIG);
+}
   auth = firebase.auth();
   db = firebase.firestore();
   auth.onAuthStateChanged(user=>{
