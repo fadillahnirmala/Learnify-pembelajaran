@@ -186,7 +186,10 @@ async function readMaterial(id){
     try{const snap=await db.collection("materials").doc(id).get();if(!snap.exists){toast("Materinya tidak ditemukan.");return}data=snap.data()}
     catch(error){toast(error.message);return}
   }
-  if(!data){toast("Materinya tidak ditemukan.");return}
+ if (!data) {
+  toast("Materinya tidak ditemukan.");
+  return;
+}
   document.getElementById("contentModalBody").innerHTML=`<div class="eyebrow">${escapeHtml(data.subject)} · KELAS ${data.grade}</div><h2>${escapeHtml(data.title)}</h2><p style="color:#8a91a1;font-size:12px">${escapeHtml(data.chapter||"")}</p><div class="content-body">${escapeHtml(data.content||data.summary||"Isi materi belum tersedia.")}</div>`;
   document.getElementById("contentModal").classList.add("show");
 }
