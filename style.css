@@ -126,7 +126,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .subject-band{background:rgba(241,236,255,.85)}.subject-chip{border:2px solid #fff;border-bottom:5px solid #b9a4ff}.subject-chip:nth-child(3n+2){border-bottom-color:#ff9dc4}.subject-chip:nth-child(3n){border-bottom-color:#ffd66b}
 .grade-card{border:2px solid #fff;border-bottom:6px solid var(--green);box-shadow:var(--shadow)}.grade-8{border-bottom-color:var(--purple)}.grade-9{border-bottom-color:var(--orange)}.grade-card .grade-emoji{font-size:40px}
 .grade-emoji{transition:transform .2s}.grade-card:hover .grade-emoji{transform:rotate(-10deg) scale(1.12)}
-
+footer{background:#fff;border-top:5px solid var(--yellow)}.footer-inner{border-top:0}.nav-actions .btn-ghost{font-weight:800}
 
 
 
