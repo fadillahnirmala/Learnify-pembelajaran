@@ -293,7 +293,8 @@ async function openAddQuestion(){
   document.getElementById("contentModal").classList.add("show");
 }
 async function saveQuestion(e){
-  e.preventDefault();if(!teacherOnly())return;
+  e.preventDefault();
+if (!teacherOnly()) return;
   const row={grade:Number(document.getElementById("newQGrade").value),subject:document.getElementById("newQSubject").value,question_text:document.getElementById("newQText").value,option_a:document.getElementById("newQA").value,option_b:document.getElementById("newQB").value,option_c:document.getElementById("newQC").value,option_d:document.getElementById("newQD").value,correct_option:document.getElementById("newQAnswer").value,explanation:document.getElementById("newQExplanation").value,is_active:true,created_by:currentUser.uid,created_at:ts()};
   try{await db.collection("questions").add(row)}catch(error){toast(error.message);return}
   closeContent();toast("Soal baru berhasil disimpan.");
