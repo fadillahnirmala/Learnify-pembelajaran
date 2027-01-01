@@ -273,7 +273,8 @@ main{overflow-x:clip}
     box-shadow: 0 12px 25px rgba(109, 74, 255, .13);
 }
 
-
+.stats-strip div span{color:#fff;font-weight:600}
+.stats-strip div:first-child b{color:#ffe27a}
 
 
 
