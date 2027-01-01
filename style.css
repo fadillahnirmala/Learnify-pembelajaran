@@ -285,7 +285,18 @@ main{overflow-x:clip}
 .jadwal-item b,.jadwal-item span{display:block}
 .jadwal-item span{color:var(--muted);font-size:14px}
 
-
+/* BUKU CATATAN */
+.kartu-catatan,.kartu-kuis{cursor:pointer}
+.kartu-catatan::after,.kartu-kuis::after{display:block;margin-top:12px;color:var(--purple);font-weight:800;font-size:14px}
+.kartu-catatan::after{content:"Tulis catatan →"}
+.kartu-kuis::after{content:"Mulai kuis →"}
+.catatan-form{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.catatan-form textarea{line-height:32px;resize:vertical;background:repeating-linear-gradient(#fffdf2 0 31px,#d9e4ff 31px 32px);background-attachment:local;padding-top:0}
+.catatan-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.catatan-list .empty-state{grid-column:1/-1}
+.catatan-item{background:#fff8c9;border-left:6px solid var(--pink);border-radius:12px;padding:18px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.catatan-item small{color:var(--muted)}
+.catatan-item p{white-space:pre-wrap;font-size:14px}
 
 
 
