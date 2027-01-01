@@ -276,7 +276,14 @@ main{overflow-x:clip}
 .stats-strip div span{color:#fff;font-weight:600}
 .stats-strip div:first-child b{color:#ffe27a}
 
-
+/* JADWAL BELAJAR */
+.kartu-jadwal{cursor:pointer}
+.kartu-jadwal::after{content:"Buat jadwal →";display:block;margin-top:12px;color:var(--purple);font-weight:800;font-size:14px}
+.jadwal-form{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:22px}
+.jadwal-form .field{min-width:170px}
+.jadwal-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:2px solid #eeeaff;border-left:8px solid var(--purple);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.jadwal-item b,.jadwal-item span{display:block}
+.jadwal-item span{color:var(--muted);font-size:14px}
 
 
 
