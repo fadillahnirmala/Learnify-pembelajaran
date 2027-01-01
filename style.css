@@ -21,7 +21,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .topbar{height:96px;padding:0 2.2%;display:flex;align-items:center;justify-content:space-between;gap:28px;background:#fff;border-bottom:1px solid #f0f1f5;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:34px;font-weight:800;letter-spacing:-1.7px;white-space:nowrap}
 .brand-mark{width:48px;height:48px;display:grid;place-items:center;background:var(--purple);color:#fff;border-radius:15px;font-size:30px;letter-spacing:0}
-.brand-dot{color:var(--purple)}
+.brand-dot{color:var(--pink);margin-left:-10px}
 .main-nav{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #eeeaff;border-radius:18px;padding:7px 9px;box-shadow:0 5px 16px rgba(60,40,140,.06)}
 .main-nav a{color:#554f75;text-decoration:none;font-size:16px;font-weight:700;padding:8px 16px;border-radius:11px;transition:.2s}
 .main-nav a:hover{color:var(--purple)}
