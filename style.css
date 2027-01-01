@@ -122,7 +122,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .faq-list{margin-inline:auto}.faq-item{border:2px solid #eeeaff;box-shadow:0 5px 0 #ece8fb}.footer-note{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px}.subject-chip{cursor:pointer}
 .step-card{border:2px solid #eeeaff;border-top:6px solid var(--purple);box-shadow:0 6px 0 #ece8fb}.step-card:nth-child(2){border-top-color:var(--pink)}.step-card:nth-child(3){border-top-color:var(--orange)}.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .modal{border-top:8px solid var(--purple)}.tombol-modul{text-decoration:none}
-
+.page-heading{background:#fff;border:2px solid #eeeaff;border-left:10px solid var(--purple)}.course-card,.material-card,.panel,.quiz-card,.metric{border:2px solid #eeeaff;box-shadow:0 6px 0 #ece8fb}.quiz-progress span{background:var(--grad)}
 
 
 
