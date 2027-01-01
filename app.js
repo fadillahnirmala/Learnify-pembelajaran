@@ -133,7 +133,7 @@ async function logout(){if(auth)await auth.signOut();currentUser=null;currentPro
 function requireLogin(){if(!currentUser){openAuth("login");toast("Login dulu ya untuk memakai fitur ini.");return false}return true}
 
 async function loadCourses(){
-  const grade=Number(document.getElementById("gradeFilter").value);
+  const grade = Number(document.getElementById("gradeFilter").value) || 7;
   document.getElementById("courseGrid").innerHTML=SUBJECTS.map(([name,icon])=>`<button class="course-card" onclick="openSubject('${encodeURIComponent(name)}',${grade})"><span class="course-icon">${icon}</span><b>${name}</b><small>Kelas ${grade} SMP · Buka materi dan latihan →</small></button>`).join("");
 }
 async function openSubject(encoded,grade){
