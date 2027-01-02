@@ -109,6 +109,7 @@ function openAuth(mode) {
 function closeAuth() {
   const modal = document.getElementById("authModal");
   if (modal) modal.classList.remove("show");
+  document.getElementById("authForm").reset();
 }
 function toggleAuthMode() {
   authMode = authMode === "login" ? "signup" : "login";
