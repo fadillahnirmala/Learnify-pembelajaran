@@ -131,6 +131,7 @@ async function handleAuth(event){
   try{
     if(authMode==="signup"){
       const full_name=document.getElementById("authName").value.trim(),grade=Number(document.getElementById("authGrade").value);
+            if(!full_name){toast("Nama lengkap masih kosong.");return}
       signingUp=true;
       const cred=await auth.createUserWithEmailAndPassword(email,password);
       await cred.user.updateProfile({displayName:full_name});
