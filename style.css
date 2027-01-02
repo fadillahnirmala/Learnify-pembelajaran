@@ -297,7 +297,28 @@ main{overflow-x:clip}
 .catatan-item{background:#fff8c9;border-left:6px solid var(--pink);border-radius:12px;padding:18px;box-shadow:var(--shadow);overflow-wrap:anywhere}
 .catatan-item small{color:var(--muted)}
 .catatan-item p{white-space:pre-wrap;font-size:14px}
+/* ANIMASI TAMBAHAN */
+.hero-copy>*{animation:fadeUp .6s ease both}
+.hero-copy>:nth-child(2){animation-delay:.1s}
+.hero-copy>:nth-child(3){animation-delay:.2s}
+.hero-copy>:nth-child(4){animation-delay:.3s}
+.hero-copy>:nth-child(5){animation-delay:.4s}
+.hero-copy>:nth-child(6){animation-delay:.5s}
 
+.book-front{animation:naikTurun 3s ease-in-out infinite}
+.pencil{animation:menulis 2s ease-in-out infinite}
+.sparkle{animation:kelip 1.6s ease-in-out infinite}
+.s2{animation-delay:.8s}
+.modal-backdrop.show .modal{animation:munculModal .3s ease}
+
+@keyframes naikTurun{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes menulis{0%,100%{translate:0 0}50%{translate:-10px 8px}}
+@keyframes kelip{0%,100%{opacity:1;scale:1}50%{opacity:.3;scale:.6}}
+@keyframes munculModal{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-copy>*,.book-front,.pencil,.sparkle,.modal-backdrop.show .modal{animation:none}
+}
 
 
 
