@@ -145,7 +145,8 @@ async function handleAuth(event){
       const cred=await auth.signInWithEmailAndPassword(email,password);
       await loadUser(cred.user);
     }
-  }catch(error){signingUp=false;toast(authMessage(error));return}
+   }catch(error){signingUp=false;toast(authMessage(error));return}
+  finally{button.disabled=false}
   closeAuth();toast(authMode==="signup"?"Yeay, akunmu berhasil dibuat! Selamat belajar!":"Selamat datang di Learnify!");showPage("dashboard");
 }
 async function logout(){
