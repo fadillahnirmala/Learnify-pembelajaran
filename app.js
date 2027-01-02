@@ -205,7 +205,7 @@ async function startQuiz(){
   if (!requireLogin()) {
   return;
 }
-  const grade=Number(document.getElementById("quizGrade").value),subject=document.getElementById("quizSubject").value;
+   const {grade,subject}=activeQuiz[0];
   const area=document.getElementById("quizArea");area.innerHTML='<div class="empty-state">Sedang menyiapkan soal...</div>';
   let data;
   try{
