@@ -129,6 +129,8 @@ async function handleAuth(event){
   event.preventDefault();
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
+   const button=document.getElementById("authSubmit");
+  button.disabled=true;
   try{
     if(authMode==="signup"){
       const full_name=document.getElementById("authName").value.trim(),grade=Number(document.getElementById("authGrade").value);
