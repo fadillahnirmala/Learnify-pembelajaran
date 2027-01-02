@@ -145,7 +145,9 @@ async function handleAuth(event){
   }catch(error){signingUp=false;toast(authMessage(error));return}
   closeAuth();toast(authMode==="signup"?"Yeay, akunmu berhasil dibuat! Selamat belajar!":"Selamat datang di Learnify!");showPage("dashboard");
 }
-async function logout(){if(auth)await auth.signOut();currentUser=null;currentProfile=null;updateNav();showPage("home");toast("Sampai jumpa, tetap semangat belajar!")}
+async function logout(){
+  try{if(auth)await auth.signOut()}catch(error){toast("Gagal keluar: "+error.message);return}
+  currentUser=null;currentProfile=null;updateNav();showPage("home");toast("Sampai jumpa, tetap semangat belajar!")}
 function requireLogin(){if(!currentUser){openAuth("login");toast("Login dulu ya untuk memakai fitur ini.");return false}return true}
 
 async function loadCourses(){
